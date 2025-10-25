@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QL_NHANSUModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="DEPARMENT">
+    <Key>
+      <PropertyRef Name="DEPTLD" />
+    </Key>
+    <Property Name="DEPTLD" Type="String" MaxLength="5" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NAME" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="EMPLOYEEs" Relationship="Self.FK_EMPLOYEE_DEPARMENT" FromRole="DEPARMENT" ToRole="EMPLOYEE" />
+  </EntityType>
+  <EntityType Name="EMPLOYEE">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="String" MaxLength="5" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NAME" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="GENDER" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+    <Property Name="CITY" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="DEPTLD" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+    <Property Name="HINHANH" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="DEPARMENT" Relationship="Self.FK_EMPLOYEE_DEPARMENT" FromRole="EMPLOYEE" ToRole="DEPARMENT" />
+  </EntityType>
+  <Association Name="FK_EMPLOYEE_DEPARMENT">
+    <End Role="DEPARMENT" Type="Self.DEPARMENT" Multiplicity="0..1" />
+    <End Role="EMPLOYEE" Type="Self.EMPLOYEE" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DEPARMENT">
+        <PropertyRef Name="DEPTLD" />
+      </Principal>
+      <Dependent Role="EMPLOYEE">
+        <PropertyRef Name="DEPTLD" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QL_NHANSUEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="DEPARMENTs" EntityType="Self.DEPARMENT" />
+    <EntitySet Name="EMPLOYEEs" EntityType="Self.EMPLOYEE" />
+    <AssociationSet Name="FK_EMPLOYEE_DEPARMENT" Association="Self.FK_EMPLOYEE_DEPARMENT">
+      <End Role="DEPARMENT" EntitySet="DEPARMENTs" />
+      <End Role="EMPLOYEE" EntitySet="EMPLOYEEs" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

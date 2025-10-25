@@ -1,0 +1,12 @@
+﻿@model IEnumerable<Bai3.Models.DEPARMENT>
+
+<div class="list-group">
+    @foreach (var dep in Model)
+    {
+        <a href="@Url.Action("_TheoDeparment", "Home", new { maDEP = dep.DEPTID })"
+           class="list-group-item list-group-item-action @(ViewBag.MaDep == dep.DEPTID ? "active" : "")">
+            <i class="bi bi-diagram-3"></i> @dep.NAME
+        </a>
+    }
+</div>
+

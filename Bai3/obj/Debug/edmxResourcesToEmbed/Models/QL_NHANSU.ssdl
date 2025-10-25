@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QL_NHANSUModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="DEPARMENT">
+    <Key>
+      <PropertyRef Name="DEPTLD" />
+    </Key>
+    <Property Name="DEPTLD" Type="char" MaxLength="5" Nullable="false" />
+    <Property Name="NAME" Type="nvarchar" MaxLength="30" />
+  </EntityType>
+  <EntityType Name="EMPLOYEE">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="char" MaxLength="5" Nullable="false" />
+    <Property Name="NAME" Type="nvarchar" MaxLength="30" />
+    <Property Name="GENDER" Type="nvarchar" MaxLength="3" />
+    <Property Name="CITY" Type="nvarchar" MaxLength="30" />
+    <Property Name="DEPTLD" Type="char" MaxLength="5" />
+    <Property Name="HINHANH" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <Association Name="FK_EMPLOYEE_DEPARMENT">
+    <End Role="DEPARMENT" Type="Self.DEPARMENT" Multiplicity="0..1" />
+    <End Role="EMPLOYEE" Type="Self.EMPLOYEE" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DEPARMENT">
+        <PropertyRef Name="DEPTLD" />
+      </Principal>
+      <Dependent Role="EMPLOYEE">
+        <PropertyRef Name="DEPTLD" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QL_NHANSUModelStoreContainer">
+    <EntitySet Name="DEPARMENT" EntityType="Self.DEPARMENT" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="EMPLOYEE" EntityType="Self.EMPLOYEE" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_EMPLOYEE_DEPARMENT" Association="Self.FK_EMPLOYEE_DEPARMENT">
+      <End Role="DEPARMENT" EntitySet="DEPARMENT" />
+      <End Role="EMPLOYEE" EntitySet="EMPLOYEE" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

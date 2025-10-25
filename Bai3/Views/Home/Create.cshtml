@@ -1,0 +1,67 @@
+﻿@model Bai3.Models.EMPLOYEE
+
+@{
+    ViewBag.Title = "Thêm nhân viên";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white text-center py-3">
+            <h3 class="mb-0"><i class="bi bi-person-plus-fill"></i> Thêm nhân viên mới</h3>
+        </div>
+
+        <div class="card-body px-5 py-4">
+            @using (Html.BeginForm("Create", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.NAME, "Họ và tên", htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(model => model.NAME, new { @class = "form-control", placeholder = "Nhập họ và tên..." })
+                    @Html.ValidationMessageFor(model => model.NAME, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.GENDER, "Giới tính", htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.DropDownListFor(model => model.GENDER,
+                        (SelectList)ViewBag.GenderList,
+                        "-- Chọn giới tính --",
+                        new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.GENDER, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.CITY, "Thành phố", htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(model => model.CITY, new { @class = "form-control", placeholder = "Nhập tên thành phố..." })
+                    @Html.ValidationMessageFor(model => model.CITY, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.DEPTID, "Phòng ban", htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.DropDownListFor(model => model.DEPTID,
+                        (SelectList)ViewBag.DeptList,
+                        "-- Chọn phòng ban --",
+                        new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.DEPTID, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.Label("Ảnh nhân viên", htmlAttributes: new { @class = "form-label fw-bold" })
+                    <input type="file" name="UploadImage" class="form-control" accept="image/*" />
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success px-4">
+                        <i class="bi bi-check-circle-fill"></i> Thêm mới
+                    </button>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary px-4 ms-2">
+                        <i class="bi bi-arrow-left-circle"></i> Quay lại
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Icons CDN (nếu chưa có trong layout) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />

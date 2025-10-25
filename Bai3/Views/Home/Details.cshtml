@@ -1,0 +1,54 @@
+﻿@model Bai3.Models.EMPLOYEE
+
+@{
+    ViewBag.Title = "Chi tiết nhân viên";
+}
+
+<h2 class="fw-bold text-primary mb-4">
+    <i class="bi bi-person-circle"></i> Thông tin chi tiết nhân viên
+</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-4 text-center">
+                @if (!string.IsNullOrEmpty(Model.HINHANH))
+                {
+                    <img src="@Url.Content(Model.HINHANH)" width="200" height="200"
+                         class="rounded border mb-2 shadow-sm" style="object-fit: cover;" />
+                }
+                else
+                {
+                    <p class="text-muted fst-italic">Không có ảnh</p>
+                }
+            </div>
+            <div class="col-md-8">
+                <dl class="row">
+                    <dt class="col-sm-4 fw-bold">Mã nhân viên:</dt>
+                    <dd class="col-sm-8">@Model.ID</dd>
+
+                    <dt class="col-sm-4 fw-bold">Tên nhân viên:</dt>
+                    <dd class="col-sm-8">@Model.NAME</dd>
+
+                    <dt class="col-sm-4 fw-bold">Giới tính:</dt>
+                    <dd class="col-sm-8">@Model.GENDER</dd>
+
+                    <dt class="col-sm-4 fw-bold">Thành phố:</dt>
+                    <dd class="col-sm-8">@Model.CITY</dd>
+
+                    <dt class="col-sm-4 fw-bold">Phòng ban:</dt>
+                    <dd class="col-sm-8">@Model.DEPTID</dd>
+                </dl>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <a href="@Url.Action("Edit", "Home", new { id = Model.ID })" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Chỉnh sửa
+                    </a>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
